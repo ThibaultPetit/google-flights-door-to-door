@@ -1,0 +1,42 @@
+.d2d-route-adjustment {
+  color: #e00000;
+  display: inline-flex;
+  font: 500 16px/1.2 Arial, sans-serif;
+  margin-left: 10px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.d2d-price-adjustment {
+  color: #e00000;
+  display: block;
+  font: 500 15px/1.25 Arial, sans-serif;
+  margin-top: 5px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.d2d-total-adjustment {
+  color: #5f6368;
+  display: block;
+  font: 500 12px/1.25 Arial, sans-serif;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.d2d-row-highlight {
+  position: relative;
+}
+
+.d2d-row-highlight::after {
+  background: #e00000;
+  border-radius: 999px;
+  content: "";
+  height: 7px;
+  left: 0;
+  opacity: 0.85;
+  position: absolute;
+  top: 50%;
+  transform: translate(-16px, -50%);
+  width: 7px;
+}

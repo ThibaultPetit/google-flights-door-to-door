@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Google Flights Door to Door",
+  "description": "Adds city-center transfer time and price hints to Google Flights results.",
+  "version": "0.1.0",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.google.com/travel/flights*",
+    "https://www.google.com/*/travel/flights*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/travel/flights*",
+        "https://www.google.com/*/travel/flights*"
+      ],
+      "js": [
+        "src/default-transfers.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Door to Door",
+    "default_popup": "src/popup.html"
+  },
+  "options_page": "src/options.html"
+}

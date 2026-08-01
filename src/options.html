@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Door to Door Options</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Airport transfers</h1>
+        <button id="add-row" type="button">Add airport</button>
+      </header>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Airport</th>
+            <th>Minutes</th>
+            <th>Price</th>
+            <th>Label</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="transfer-rows"></tbody>
+      </table>
+
+      <footer>
+        <button id="reset" type="button">Reset defaults</button>
+        <button id="save" type="button">Save</button>
+      </footer>
+      <p id="message" aria-live="polite"></p>
+    </main>
+    <script src="default-transfers.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

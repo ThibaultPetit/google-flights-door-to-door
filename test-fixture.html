@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Door to Door Test Fixture</title>
+    <link rel="stylesheet" href="src/content.css">
+    <style>
+      body {
+        background: #fff;
+        color: #202124;
+        font: 16px Arial, sans-serif;
+        margin: 24px;
+      }
+
+      .flight-card {
+        border: 1px solid #dadce0;
+        border-radius: 8px;
+        max-width: 1180px;
+        overflow: hidden;
+      }
+
+      .flight-row {
+        align-items: center;
+        border-bottom: 1px solid #dadce0;
+        display: grid;
+        grid-template-columns: 110px 340px 170px 170px 220px 120px;
+        min-height: 96px;
+        padding: 8px 24px;
+      }
+
+      .flight-row:last-child {
+        border-bottom: 0;
+      }
+
+      .airline {
+        color: #5f6368;
+        display: block;
+        font-size: 14px;
+        margin-top: 6px;
+      }
+
+      .time,
+      .duration,
+      .stops,
+      .co2,
+      .price {
+        font-size: 24px;
+      }
+
+      .route,
+      .detail {
+        color: #5f6368;
+        display: block;
+        font-size: 16px;
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Google Flights mock results</h1>
+    <section class="flight-card">
+      <div class="flight-row">
+        <div>easyJet</div>
+        <div><span class="time">21:50 - 22:55</span><span class="airline">easyJet</span></div>
+        <div><span class="duration">2 h 5 min</span><span class="route">MUC-LGW</span></div>
+        <div><span class="stops">Sans escale</span></div>
+        <div><span class="co2">100 kg CO2e</span><span class="detail">+18 % emissions</span></div>
+        <div><span class="price">59 €</span></div>
+      </div>
+      <div class="flight-row">
+        <div>Lufthansa</div>
+        <div><span class="time">17:20 - 18:25</span><span class="airline">Lufthansa</span></div>
+        <div><span class="duration">2 h 5 min</span><span class="route">MUC-LHR</span></div>
+        <div><span class="stops">Sans escale</span></div>
+        <div><span class="co2">82 kg CO2e</span><span class="detail">Emissions hab.</span></div>
+        <div><span class="price">120 €</span></div>
+      </div>
+    </section>
+
+    <script>
+      window.chrome = {
+        storage: {
+          sync: {
+            get(key, callback) {
+              callback({});
+            }
+          },
+          onChanged: {
+            addListener() {}
+          }
+        }
+      };
+    </script>
+    <script src="src/default-transfers.js"></script>
+    <script src="src/content.js"></script>
+  </body>
+</html>
