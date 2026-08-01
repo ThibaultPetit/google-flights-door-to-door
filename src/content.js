@@ -4,17 +4,20 @@
   const PRICE_RE = /(?:€|\u20ac|\$|£)\s?\d+|\d+\s?(?:€|\u20ac|\$|£)/;
   const TIME_RANGE_RE = /\b\d{1,2}:\d{2}\s*[\u2013-]\s*\d{1,2}:\d{2}\b/;
 
-  let transfers = { ...(window.D2D_DEFAULT_TRANSFERS || {}) };
+  const defaultTransfers = { ...(window.D2D_DEFAULT_TRANSFERS || {}) };
+  let transfers = { ...defaultTransfers };
   let scheduled = false;
 
+  document.documentElement.dataset.d2dExtensionLoaded = "true";
+
   chrome.storage.sync.get(STORAGE_KEY, (result) => {
-    transfers = normalizeTransfers(result[STORAGE_KEY]) || transfers;
+    transfers = mergeTransfers(result[STORAGE_KEY]);
     scheduleScan();
   });
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== "sync" || !changes[STORAGE_KEY]) return;
-    transfers = normalizeTransfers(changes[STORAGE_KEY].newValue) || transfers;
+    transfers = mergeTransfers(changes[STORAGE_KEY].newValue);
     resetBadges();
     scheduleScan();
   });
@@ -187,6 +190,13 @@
       };
     });
     return normalized;
+  }
+
+  function mergeTransfers(value) {
+    return {
+      ...defaultTransfers,
+      ...(normalizeTransfers(value) || {})
+    };
   }
 
   function textOf(node) {

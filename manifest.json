@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Google Flights Door to Door",
   "description": "Adds city-center transfer time and price hints to Google Flights results.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "permissions": [
     "storage"
   ],
